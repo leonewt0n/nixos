@@ -7,7 +7,7 @@
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   hardware.graphics.enable = true;
-  boot = {consoleLogLevel = 3; initrd.compressor = "lz4";kernelParams = [ "systemd.show_status=auto" "quiet" "udev.log_level=3" "rd.udev.log_level=3" "8250.nr_uarts=0" "pcie_aspm=off" "intel_iommu=on" "iommu=pt" "split_lock_detect=off" "radeon.si_support=0" "amdgpu.si_support=1" ]; loader = { systemd-boot.enable = true; efi.canTouchEfiVariables = true; }; supportedFilesystems = [ "btrfs" ];kernelPackages = pkgs.linuxPackages_latest; };
+  boot = {consoleLogLevel = 3; initrd.compressor = "lz4";kernelParams = [ "systemd.show_status=auto" "quiet" "udev.log_level=3" "rd.udev.log_level=3" "8250.nr_uarts=0" "pcie_aspm=off" "intel_iommu=on" "iommu=pt" "split_lock_detect=off" ]; loader = { systemd-boot.enable = true; efi.canTouchEfiVariables = true; }; supportedFilesystems = [ "btrfs" ];kernelPackages = pkgs.linuxPackages_latest; };
   fileSystems."/mnt/pool" = { device = "/dev/disk/by-uuid/de16d916-380a-4d43-9ce2-e5da254059e8"; fsType = "btrfs"; options = [ "degraded" "defaults" "compress=zstd" ]; };
   fileSystems."/".options = [ "compress=zstd" ];
   networking = { useNetworkd = true; networkmanager.enable = false; firewall = { allowedTCPPorts = [ 5000 80 443 ]; allowedUDPPorts = [ 5000 10000 ]; }; };
