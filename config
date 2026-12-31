@@ -1,0 +1,35 @@
+#Mako Config
+
+# Typography & Layout
+font=sans-serif 10
+width=340
+height=120
+margin=0
+padding=14,16
+anchor=top-right
+layer=overlay
+
+# Light Icy Frosted Glass Styling
+# Translucent icy white-blue tint (~40% opacity)
+background-color=#f0f6fc66
+text-color=#0f172a
+
+# Bright specular glass edge highlight
+border-size=1
+border-color=#ffffffcc
+border-radius=14
+
+# Progress bar & Urgency overrides
+progress-color=over #0284c733
+default-timeout=5000
+
+[urgency=low]
+background-color=#f8fafc55
+text-color=#334155
+border-color=#ffffff99
+
+[urgency=high]
+background-color=#ffe4e688
+text-color=#881337
+border-color=#fb7185cc
+default-timeout=0
